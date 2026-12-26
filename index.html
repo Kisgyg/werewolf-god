@@ -2860,6 +2860,35 @@
     </div>
   </div>
 
+  <!-- 初始欢迎提示框（每次打开页面均显示） -->
+  <div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="form-sheet" style="max-width:360px;">
+      <div class="form-header">
+        <div class="form-header-left">
+          <span class="brand-icon" aria-hidden="true" style="width:32px;height:32px;flex-shrink:0;">
+            <img class="ico ico-md" data-icon="wolf" alt="" />
+          </span>
+          <div>
+            <div class="form-title" id="welcomeTitle">狼人杀上帝记牌器</div>
+            <div class="form-sub">面杀上帝离线记录工具</div>
+          </div>
+        </div>
+        <button class="picker-close" id="btnCloseWelcomeX" type="button" aria-label="关闭提示框">×</button>
+      </div>
+      <div class="form-body" style="gap:9px;font-size:12.5px;line-height:1.6;color:var(--text-secondary);">
+        <div>专为线下狼人杀上帝打造的本地记牌网页，支持 6～18 人顺时针排座。</div>
+        <div style="background:#f8fafc;border:1px solid var(--border-subtle);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;font-size:12px;">
+          <div>• <b>基础操作</b>：编辑对局/职业/昵称、随机分配、重置待定、切换夜晚、撤回、防偷看、一键复盘</div>
+          <div>• <b>角色记录</b>：警徽、守卫连守提醒、狼刀、女巫药毒、猎人开枪、白痴翻牌、熊咆哮、爱神/狼美人连线与殉情联动</div>
+          <div>• <b>隐私说明</b>：所有数据自动保存在当前手机浏览器本地，不会上传</div>
+        </div>
+      </div>
+      <div class="form-footer" style="justify-content:center;">
+        <button class="btn-primary" id="btnCloseWelcome" type="button" style="width:100%;">关闭提示框</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 守卫连守两晚提醒弹窗 -->
   <div class="modal-backdrop is-gold" id="guardWarnModal" role="dialog" aria-modal="true" aria-labelledby="guardWarnTitle">
     <div class="form-sheet">
@@ -5632,6 +5661,22 @@
 
       loadState();
       layoutAndRender();
+
+      // 每次打开网页显示初始提示框
+      const elWelcomeModal = document.getElementById('welcomeModal');
+      const elBtnCloseWelcome = document.getElementById('btnCloseWelcome');
+      const elBtnCloseWelcomeX = document.getElementById('btnCloseWelcomeX');
+      function closeWelcomeModal() {
+        if (elWelcomeModal) elWelcomeModal.classList.remove('is-open');
+      }
+      if (elBtnCloseWelcome) elBtnCloseWelcome.addEventListener('click', closeWelcomeModal);
+      if (elBtnCloseWelcomeX) elBtnCloseWelcomeX.addEventListener('click', closeWelcomeModal);
+      if (elWelcomeModal) {
+        elWelcomeModal.addEventListener('click', (e) => {
+          if (e.target === elWelcomeModal) closeWelcomeModal();
+        });
+        elWelcomeModal.classList.add('is-open');
+      }
     })();
   </script>
 </body>
