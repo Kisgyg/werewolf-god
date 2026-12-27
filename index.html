@@ -240,54 +240,106 @@
       flex-shrink: 0;
     }
 
-    /* 防偷看遮挡模式：模糊头像/职业/连线/阵营统计/技能标记，仅留座位号、昵称、存活与警徽 */
-    .app.is-privacy .avatar-img,
-    .app.is-privacy .role-name,
-    .app.is-privacy .witch-potions,
-    .app.is-privacy .bear-roar-badge,
-    .app.is-privacy .witch-marks .witch-mark-pill,
-    .app.is-privacy .death-reason-pill,
-    .app.is-privacy .btn-cupid-link,
-    .app.is-privacy .btn-wb-charm,
-    .app.is-privacy .btn-hunter-shoot,
-    .app.is-privacy .btn-idiot-flip,
-    .app.is-privacy .card-bot-actions,
-    .app.is-privacy #chipAntidote,
-    .app.is-privacy #chipPoison,
-    .app.is-privacy .stat-value.is-god,
-    .app.is-privacy .stat-value.is-wolf,
-    .app.is-privacy .stat-value.is-villager {
-      filter: blur(6px);
-      user-select: none;
+    /* 中央防偷看隐藏按钮 */
+    .table-center {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       pointer-events: none;
     }
 
-    .app.is-privacy .btn-edit-role,
-    .app.is-privacy .wavy-border-svg,
+    .btn-privacy-center {
+      pointer-events: auto;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-privacy-center:hover {
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .btn-privacy-center:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .btn-privacy-center svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* 完全隐藏模式：隐藏全部信息（顶部栏、所有玩家卡片、头像、职业、状态、波浪框、连线、虚线轨迹），仅留中央「显示信息」按钮 */
+    .app.is-privacy {
+      background: var(--bg-base);
+    }
+
+    .app.is-privacy .bottom-panel {
+      background: var(--bg-base);
+    }
+
+    .app.is-privacy .top-panel,
+    .app.is-privacy .edge-top,
+    .app.is-privacy .edge-left,
+    .app.is-privacy .edge-right,
+    .app.is-privacy .edge-bottom,
+    .app.is-privacy .track-svg,
     .app.is-privacy .link-svg,
-    .app.is-privacy .avatar-witch-marks {
-      visibility: hidden;
-      pointer-events: none;
+    .app.is-privacy .wavy-border-svg {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
-    .app.is-privacy .player-card {
-      border-color: var(--border-subtle) !important;
-      background: var(--bg-card) !important;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+    .app.is-privacy .btn-privacy-center {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 220;
+      padding: 14px 26px;
+      font-size: 15px;
+      gap: 8px;
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
     }
 
-    .app.is-privacy .player-card.is-dead {
-      background: #e2e8f0 !important;
-      opacity: 0.72 !important;
+    .app.is-privacy .btn-privacy-center:active {
+      transform: translate(-50%, -50%) scale(0.95);
     }
 
-    .app.is-privacy .player-card::before {
-      background: #cbd5e1 !important;
+    .app.is-privacy .btn-privacy-center svg {
+      width: 18px;
+      height: 18px;
     }
 
-    .app.is-privacy .avatar-clip {
-      background: #f1f5f9 !important;
-      border-color: #e2e8f0 !important;
+    body.is-privacy-on .modal-backdrop {
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
     .summary-textarea {
@@ -1136,6 +1188,9 @@
       flex: 1 1 0;
       min-width: 0;
       min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* 爱神连线层（置于卡片边界上方、波浪线内，由于贝塞尔曲线凸包严格落在中央留白区内，不会遮挡其他卡片） */
@@ -2817,9 +2872,6 @@
           <button type="button" class="mini-chip is-clickable" id="chipSheriff" title="点击传递或销毁警徽"><img class="ico ico-xs" data-icon="sheriff" alt="" />警徽 2号</button>
         </div>
         <div class="status-actions">
-          <button type="button" class="btn-privacy" id="btnPrivacy" aria-pressed="false" title="防偷看遮挡模式（模糊头像/职业/连线）" aria-label="防偷看遮挡模式">
-            <svg id="iconPrivacyEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
           <button type="button" class="btn-summary" id="btnSummary" title="生成并复制本局复盘文字">
             <span>复盘</span>
           </button>
@@ -2836,6 +2888,10 @@
       <div class="table-stage" id="tableStage">
         <svg class="track-svg" id="trackSvg" aria-hidden="true"></svg>
         <svg class="link-svg" id="linkSvg" aria-hidden="true"></svg>
+        <button type="button" class="btn-privacy-center" id="btnPrivacy" aria-pressed="false" title="隐藏全部信息（含连线）" aria-label="隐藏全部信息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>隐藏</span>
+        </button>
 
         <div class="edge-top" id="edgeTop"></div>
 
@@ -6044,19 +6100,25 @@
       elBtnConfirmRandomRoles.addEventListener('click', performRandomAssign);
 
       // =====================================
-      // 防偷看遮挡模式（👁 小眼睛）
+      // 完全隐藏模式（中央按钮，隐藏全部信息与连线）
       // =====================================
       let isPrivacyMode = false;
       function togglePrivacyMode() {
         isPrivacyMode = !isPrivacyMode;
         if (elAppRoot) elAppRoot.classList.toggle('is-privacy', isPrivacyMode);
+        document.body.classList.toggle('is-privacy-on', isPrivacyMode);
         if (elBtnPrivacy) {
           elBtnPrivacy.classList.toggle('is-active', isPrivacyMode);
           elBtnPrivacy.setAttribute('aria-pressed', isPrivacyMode ? 'true' : 'false');
-          elBtnPrivacy.innerHTML = isPrivacyMode ? EYE_OFF_SVG : EYE_OPEN_SVG;
-          elBtnPrivacy.title = isPrivacyMode ? '恢复显示全部信息' : '防偷看遮挡模式（模糊头像/职业/连线）';
+          elBtnPrivacy.innerHTML = isPrivacyMode
+            ? `${EYE_OFF_SVG}<span>显示信息</span>`
+            : `${EYE_OPEN_SVG}<span>隐藏</span>`;
+          elBtnPrivacy.title = isPrivacyMode ? '点击恢复显示全部信息' : '隐藏全部信息（含连线）';
+          elBtnPrivacy.setAttribute('aria-label', isPrivacyMode ? '显示全部信息' : '隐藏全部信息');
         }
-        showUndoToast(isPrivacyMode ? '已开启防偷看遮挡' : '已恢复显示');
+        if (!isPrivacyMode) {
+          showUndoToast('已恢复显示');
+        }
       }
       if (elBtnPrivacy) elBtnPrivacy.addEventListener('click', togglePrivacyMode);
 
